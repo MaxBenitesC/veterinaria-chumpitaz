@@ -1,0 +1,384 @@
+/* ========================================================
+   VARIABLES Y ESTILOS GLOBALES
+   ======================================================== */
+:root {
+    --color-primary: #10b981;       /* Verde Esmeralda Médico */
+    --color-primary-dark: #059669;
+    --color-accent: #06b6d4;        /* Cian Clínico */
+    --color-bg-dark: #0f172a;       /* Fondo oscuro pizarra */
+    --color-card-bg: #1e293b;
+    --color-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #0b1120;
+    color: #e2e8f0;
+    overflow-x: hidden;
+}
+
+.brand-font {
+    font-family: 'Syne', sans-serif;
+    letter-spacing: -0.5px;
+}
+
+.brand-sub {
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+}
+
+/* ========================================================
+   NAVBAR PERSONALIZADO
+   ======================================================== */
+.navbar-custom {
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--color-border);
+    transition: all 0.3s ease;
+}
+
+.brand-logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: #ffffff;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.nav-link {
+    font-weight: 500;
+    color: #cbd5e1 !important;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--color-primary) !important;
+}
+
+/* ========================================================
+   BOTÓN ESPECIAL DE RESERVA (GLOW & GRADIENT)
+   ======================================================== */
+.btn-reserva-especial {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    padding: 0.65rem 1.4rem;
+    border-radius: 50rem;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 18px rgba(16, 185, 129, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-reserva-especial:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.6);
+    background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+}
+
+.btn-outline-glass {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 50rem;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+}
+
+.btn-outline-glass:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.btn-emerald {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 50rem;
+}
+
+/* ========================================================
+   HERO BANNER
+   ======================================================== */
+.hero-banner {
+    padding-top: 140px;
+    padding-bottom: 70px;
+    background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.15) 0%, rgba(11, 17, 32, 1) 75%);
+}
+
+.pill-badge {
+    display: inline-block;
+    padding: 0.4rem 1.1rem;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 50rem;
+    font-size: 0.85rem;
+    color: #6ee7b7;
+    font-weight: 600;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #34d399 0%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+    max-width: 680px;
+    color: #94a3b8 !important;
+}
+
+/* ========================================================
+   TARJETAS DE SERVICIOS
+   ======================================================== */
+.animal-card {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.animal-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(16, 185, 129, 0.4);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.animal-card-img-wrap {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.animal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.animal-card:hover .animal-img {
+    transform: scale(1.06);
+}
+
+.tag-habitat {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(6px);
+    color: #ffffff;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.tag-status {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50rem;
+}
+
+/* ========================================================
+   MODAL DE RESERVA
+   ======================================================== */
+.modal-reserva-content {
+    background-color: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+}
+
+.input-dark {
+    background-color: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+}
+
+.input-dark:focus {
+    background-color: #1e293b;
+    border-color: var(--color-primary);
+    color: #ffffff;
+    box-shadow: 0 0 0 0.25rem rgba(16, 185, 129, 0.2);
+}
+
+.input-icon-span {
+    background-color: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #94a3b8;
+}
+/* ========================================================
+   ESTILOS PARA EL COMPROBANTE (TICKET)
+   ======================================================== */
+.ticket-body {
+    background-color: #0b1120;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #e2e8f0;
+}
+
+.ticket-card {
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1.5rem;
+    max-width: 620px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 35px rgba(16, 185, 129, 0.15);
+    position: relative;
+}
+
+.ticket-header {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.1));
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.15);
+    position: relative;
+}
+
+/* Los circulitos laterales del ticket */
+.ticket-notch-left, .ticket-notch-right {
+    position: absolute;
+    bottom: -14px;
+    width: 28px;
+    height: 28px;
+    background-color: #0b1120;
+    border-radius: 50%;
+    z-index: 10;
+}
+.ticket-notch-left { left: -14px; }
+.ticket-notch-right { right: -14px; }
+
+.success-icon-wrap {
+    width: 75px;
+    height: 75px;
+    background: rgba(16, 185, 129, 0.15);
+    border: 2px solid #10b981;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #10b981;
+    font-size: 2.3rem;
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.35);
+}
+
+.ticket-info-box {
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: 1.25rem;
+}
+
+.code-badge {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    font-family: monospace;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0.35rem 0.85rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    display: inline-block;
+}
+
+/* ========================================================
+   ESTILOS PARA IMPRESIÓN (Guardar como PDF)
+   ======================================================== */
+@media print {
+    .ticket-body { 
+        background: white !important; 
+        color: black !important; 
+    }
+    .no-print { 
+        display: none !important; 
+    }
+    .ticket-card { 
+        box-shadow: none !important; 
+        border: 1px solid #ccc !important; 
+        background: white !important; 
+        color: black !important; 
+    }
+    .ticket-info-box { 
+        background: #f8fafc !important; 
+        color: black !important; 
+        border-color: #e2e8f0 !important; 
+    }
+    .text-white, .text-info, .text-warning { 
+        color: black !important; 
+    }
+}
+
+/* ========================================================
+   ESTILOS PARA EL PANEL ADMINISTRATIVO (LISTA DE CITAS)
+   ======================================================== */
+.admin-body {
+    background-color: #0b1120;
+    
+    background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.1) 0%, rgba(11, 17, 32, 1) 60%);
+    min-height: 100vh;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.admin-card {
+    background-color: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1.25rem;
+    overflow: hidden;
+}
+
+.admin-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #e2e8f0;
+}
+
+.admin-table thead th {
+    background-color: rgba(30, 41, 59, 0.8); /* Color pizarra un poco más claro */
+    color: #94a3b8;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+}
+
+.admin-table tbody tr {
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.admin-table tbody tr:hover {
+    background-color: rgba(16, 185, 129, 0.05); /* Un toque verde al pasar el mouse */
+}
+.avatar-circle {
+    width: 32px;
+    height: 32px;
+    background-color: rgba(16, 185, 129, 0.1);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}

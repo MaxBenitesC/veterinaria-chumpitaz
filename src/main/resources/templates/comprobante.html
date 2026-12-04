@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de cita | Veterinaria Chumpitaz</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="/estilo.css">
+</head>
+<body class="ticket-body">
+
+    <div class="ticket-card">
+        <!-- Circulos laterales del ticket -->
+        <div class="ticket-notch-left"></div>
+        <div class="ticket-notch-right"></div>
+
+        <!-- Encabezado del comprobante -->
+        <div class="ticket-header p-4 text-center">
+            <div class="success-icon-wrap mb-3">
+                <i class="bi bi-check-lg"></i>
+            </div>
+            <span class="badge bg-success text-white px-3 py-1 mb-2 fw-semibold">
+                <i class="bi bi-shield-check me-1"></i> Solicitud registrada
+            </span>
+            <h3 class="fw-bold text-white mb-1 brand-font">VETERINARIA CHUMPITAZ</h3>
+            <p class="text-muted small mb-2">Hospital Clínico Veterinario &bull; Atención Inmediata</p>
+            <div>
+                <span class="small text-muted me-1">CÓDIGO DE CITA:</span>
+                <!-- Codigo de la cita -->
+                <span class="code-badge" th:text="${cita.codigo}">CHUMP-0000</span>
+            </div>
+        </div>
+
+        <p class="text-center mb-0">Estado: <strong th:text="${cita.estado}"></strong></p>
+        <!-- Cuerpo con los datos -->
+        <div class="p-4">
+            <div class="ticket-info-box mb-4">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <small class="text-muted d-block mb-1"><i class="bi bi-person me-1"></i>Tutor Responsable:</small>
+                        <strong class="text-white fs-6" th:text="${cita.nombreTutor}">-</strong>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted d-block mb-1"><i class="bi bi-whatsapp me-1"></i>Teléfono:</small>
+                        <strong class="text-white fs-6" th:text="${cita.telefono}">-</strong>
+                    </div>
+
+                    <div class="col-6">
+                        <small class="text-muted d-block mb-1"><i class="bi bi-heart me-1"></i>Paciente (Mascota):</small>
+                        <strong class="text-white fs-6 text-capitalize" th:text="${cita.nombreMascota}">-</strong>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted d-block mb-1"><i class="bi bi-tag me-1"></i>Especie:</small>
+                        <span class="badge bg-secondary text-white text-uppercase" th:text="${cita.especie}">-</span>
+                    </div>
+
+                    <div class="col-12 border-top border-secondary-subtle pt-2">
+                        <small class="text-muted d-block mb-1"><i class="bi bi-hospital me-1"></i>Especialidad / Servicio:</small>
+                        <strong class="text-warning fs-6" th:text="${cita.servicio.nombre}">-</strong>
+                    </div>
+
+                    <div class="col-6">
+                        <small class="text-muted d-block mb-1"><i class="bi bi-calendar3 me-1"></i>Fecha de Cita:</small>
+                        <strong class="text-info fs-6" th:text="${cita.fecha}">-</strong>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted d-block mb-1"><i class="bi bi-clock me-1"></i>Hora solicitada:</small>
+                        <strong class="text-info fs-6" th:text="${cita.hora}">-</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recordatorios -->
+            <div class="alert alert-dark border-secondary-subtle small text-light-subtle d-flex align-items-center gap-2 mb-4">
+                <i class="bi bi-info-circle-fill text-warning fs-4"></i>
+                <div>
+                    La fecha y hora solicitadas están sujetas a revisión por la veterinaria. Este comprobante acredita el registro de la solicitud.
+                </div>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="d-flex flex-column gap-2 no-print">
+                <!-- Boton de WhatsApp -->
+                
+
+                <a href="/admin/citas" class="btn btn-outline-glass">Ver solicitudes registradas</a>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-glass flex-grow-1 py-2" onclick="window.print();">
+                        <i class="bi bi-printer me-1"></i> Imprimir o Guardar PDF
+                    </button>
+                    <a href="/" class="btn btn-outline-glass py-2 px-3">
+                        <i class="bi bi-house-door me-1"></i> Volver al Inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center pb-3 text-muted small border-top border-secondary-subtle pt-2">
+            Veterinaria Chumpitaz &bull; Emergencias 24/7 &bull; Lima, Perú
+        </div>
+    </div>
+
+</body>
+</html>

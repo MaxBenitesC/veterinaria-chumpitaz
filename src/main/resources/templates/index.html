@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterinaria Chumpitaz | Hospital Veterinario y Especialidades</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Enlace al archivo CSS externo -->
+    <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+                <span class="brand-logo-icon"><i class="bi bi-shield-plus"></i></span>
+                <div>
+                    <span class="fw-bold brand-font d-block text-white fs-5">VETERINARIA CHUMPITAZ</span>
+                    <span class="small text-muted brand-sub">HOSPITAL CLÍNICO & CIRUGÍA</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavbar" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Especialidades</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#urgencias">Emergencias 24/7</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+                </ul>
+
+                <!-- BOTÓN PRINCIPAL DE SOLICITAR CITA -->
+                    <div class="d-flex align-items-center gap-3">
+
+                        <a th:href="@{/login}" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                            <i class="bi bi-lock-fill me-1"></i> Acceso Administrativo
+                        </a>
+
+                        <button class="btn btn-reserva-especial" data-bs-toggle="modal" data-bs-target="#modalReserva">
+                            <i class="bi bi-calendar-heart-fill"></i>
+                            <span>SOLICITAR CITA</span>
+                        </button>
+                    </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="inicio" class="hero-banner text-center text-white">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-xl-9 col-lg-10">
+                    <div class="pill-badge mb-3">
+                        <i class="bi bi-heart-pulse-fill me-1 text-danger"></i> Atención Médica Especializada &bull; Urgencias 24 Horas
+                    </div>
+                    <h1 class="display-3 fw-bold mb-3">
+                        Cuidado Experto y Amor Real para tu <span class="text-gradient">Mejor Amigo</span>
+                    </h1>
+                    <p class="lead text-light mb-4 mx-auto hero-desc">
+                        En <strong>Veterinaria Chumpitaz</strong> combinamos tecnología diagnóstica de alta gama con calidez humana. Protegemos la salud, bienestar y longevidad de tus engreídos en cada etapa de su vida.
+                    </p>
+
+                    <!-- GRUPO DE BOTONES HERO -->
+                    <div class="d-flex justify-content-center align-items-center gap-3 flex-wrap mb-5">
+                        <button class="btn btn-reserva-especial fs-5 px-5 py-3" data-bs-toggle="modal" data-bs-target="#modalReserva">
+                            <i class="bi bi-calendar2-check-fill fs-4"></i>
+                            <span>RESERVAR CITA MÉDICA</span>
+                        </button>
+                        <a href="#servicios" class="btn btn-outline-glass fs-6 px-4 py-3">
+                            <i class="bi bi-activity me-2"></i>Ver Especialidades
+                        </a>
+                    </div>
+
+                    <!-- MÉTRICAS CLAVE -->
+                    <div class="row g-3 justify-content-center pt-4 border-top border-secondary-subtle">
+                        <div class="col-4 col-md-3">
+                            <h2 class="fw-bold text-success mb-0">+14,000</h2>
+                            <small class="text-muted">Pacientes Atendidos</small>
+                        </div>
+                        <div class="col-4 col-md-3">
+                            <h2 class="fw-bold text-warning mb-0">4.9 ★</h2>
+                            <small class="text-muted">Opiniones de Familias</small>
+                        </div>
+                        <div class="col-4 col-md-3">
+                            <h2 class="fw-bold text-info mb-0">24 / 7</h2>
+                            <small class="text-muted">Guardia y Urgencias</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATÁLOGO DE SERVICIOS Y ESPECIALIDADES -->
+    <main id="servicios" class="py-5">
+        <div class="container py-4">
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-5">
+                <div>
+                    <span class="text-success fw-bold text-uppercase small section-subtitle">Nuestros Servicios</span>
+                    <h2 class="display-6 fw-bold text-white mt-1">Especialidades Médicas Veterinarias</h2>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-emerald px-3">Todos</button>
+                    <button class="btn btn-sm btn-outline-glass px-3">Clínica & Quirúrgico</button>
+                    <button class="btn btn-sm btn-outline-glass px-3">Estética & Spa</button>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- SERVICIO 1: CONSULTA Y MEDICINA INTERNA -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 animal-card">
+                        <div class="animal-card-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=800&auto=format&fit=crop&q=80" class="animal-img" alt="Medicina General Veterinaria">
+                            <span class="tag-habitat"><i class="bi bi-stethoscope me-1"></i>Consultorio</span>
+                            <span class="tag-status bg-success text-white">Disponible</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h4 class="fw-bold text-white mb-1">Medicina Interna</h4>
+                            <span class="text-muted small fst-italic mb-3">Evaluación integral y preventiva</span>
+                            <p class="text-light-subtle small flex-grow-1">
+                                Chequeos de rutina, diagnóstico temprano y planes nutricionales para cachorros, adultos y geriátricos. Atención cálida y libre de estrés.
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary-subtle">
+                                <button class="btn btn-sm btn-outline-glass" onclick="alert('Tip Chumpitaz: Los chequeos clínicos semestrales detectan a tiempo enfermedades renales y cardíacas en perros y gatos mayores de 7 años.')">
+                                    <i class="bi bi-info-circle me-1"></i>Consejo
+                                </button>
+                                <button class="btn btn-sm btn-reserva-especial py-2 px-3" data-bs-toggle="modal" data-bs-target="#modalReserva">
+                                    Agendar Cita
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SERVICIO 2: CIRUGÍA Y QUIRÓFANO -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 animal-card">
+                        <div class="animal-card-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=800&auto=format&fit=crop&q=80" class="animal-img" alt="Cirugía Veterinaria Avanzada">
+                            <span class="tag-habitat"><i class="bi bi-hospital me-1"></i>Quirófano Equipado</span>
+                            <span class="tag-status bg-warning text-dark">Monitoreo 100%</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h4 class="fw-bold text-white mb-1">Cirugía & Esterilización</h4>
+                            <span class="text-muted small fst-italic mb-3">Tejidos blandos y traumatología</span>
+                            <p class="text-light-subtle small flex-grow-1">
+                                Pabellón quirúrgico con anestesia inhalatoria, monitores multiparámetro y protocolos de analgesia avanzada para una recuperación rápida y segura.
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary-subtle">
+                                <button class="btn btn-sm btn-outline-glass" onclick="alert('La esterilización oportuna reduce hasta en un 90% el riesgo de tumores mamarios y previene infecciones uterinas severas.')">
+                                    <i class="bi bi-info-circle me-1"></i>Consejo
+                                </button>
+                                <button class="btn btn-sm btn-reserva-especial py-2 px-3" data-bs-toggle="modal" data-bs-target="#modalReserva">
+                                    Agendar Cita
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SERVICIO 3: VACUNACIÓN Y DESPARASITACIÓN -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 animal-card">
+                        <div class="animal-card-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=800&auto=format&fit=crop&q=80" class="animal-img" alt="Vacunación Canina y Felina">
+                            <span class="tag-habitat"><i class="bi bi-shield-check me-1"></i>Prevención</span>
+                            <span class="tag-status bg-info text-dark">Plan Anual</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h4 class="fw-bold text-white mb-1">Vacunación & Parásitos</h4>
+                            <span class="text-muted small fst-italic mb-3">Esquemas caninos y felinos</span>
+                            <p class="text-light-subtle small flex-grow-1">
+                                Registro sanitario con vacunas importadas de cadena de frío estricta (Séxtuple, Antirrábica, Triple Felina, Leucemia) y desparasitaciones periódicas.
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary-subtle">
+                                <button class="btn btn-sm btn-outline-glass" onclick="alert('Los cachorros no deben salir al parque antes de completar su calendario de vacunación básico.')">
+                                    <i class="bi bi-info-circle me-1"></i>Consejo
+                                </button>
+                                <button class="btn btn-sm btn-reserva-especial py-2 px-3" data-bs-toggle="modal" data-bs-target="#modalReserva">
+                                    Agendar Cita
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SERVICIO 4: DIAGNÓSTICO POR IMÁGENES Y LAB -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 animal-card">
+                        <div class="animal-card-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=800&auto=format&fit=crop&q=80" class="animal-img" alt="Ecografía y Laboratorio Clínico">
+                            <span class="tag-habitat"><i class="bi bi-clipboard2-pulse me-1"></i>Laboratorio In-House</span>
+                            <span class="tag-status bg-success text-white">Resultados Hoy</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h4 class="fw-bold text-white mb-1">Ecografía & Rayos X Digital</h4>
+                            <span class="text-muted small fst-italic mb-3">Imágenes de alta definición</span>
+                            <p class="text-light-subtle small flex-grow-1">
+                                Hemogramas, perfiles bioquímicos, ecografía abdominal doppler y radiografías digitales para diagnósticos precisos sin pérdidas de tiempo.
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary-subtle">
+                                <button class="btn btn-sm btn-outline-glass" onclick="alert('Contamos con entrega de resultados de sangre de emergencia en menos de 45 minutos.')">
+                                    <i class="bi bi-info-circle me-1"></i>Consejo
+                                </button>
+                                <button class="btn btn-sm btn-reserva-especial py-2 px-3" data-bs-toggle="modal" data-bs-target="#modalReserva">
+                                    Agendar Cita
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SERVICIO 5: ODONTOLOGÍA VETERINARIA -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 animal-card">
+                        <div class="animal-card-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=800&auto=format&fit=crop&q=80" class="animal-img" alt="Odontología Canina">
+                            <span class="tag-habitat"><i class="bi bi-bandaid me-1"></i>Salud Bucal</span>
+                            <span class="tag-status bg-info text-dark">Profilaxis</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h4 class="fw-bold text-white mb-1">Profilaxis & Odontología</h4>
+                            <span class="text-muted small fst-italic mb-3">Limpieza dental ultrasónica</span>
+                            <p class="text-light-subtle small flex-grow-1">
+                                Eliminación de sarro, tratamiento de gingivitis y extracciones indoloras. Cuida su aliento y previene problemas bacterianos en sus órganos vitales.
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary-subtle">
+                                <button class="btn btn-sm btn-outline-glass" onclick="alert('El mal aliento persistente en perros suele ser síntoma de sarro subgingival que puede afectar sus válvulas cardíacas.')">
+                                    <i class="bi bi-info-circle me-1"></i>Consejo
+                                </button>
+                                <button class="btn btn-sm btn-reserva-especial py-2 px-3" data-bs-toggle="modal" data-bs-target="#modalReserva">
+                                    Agendar Cita
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SERVICIO 6: GROOMING & SPA -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 animal-card">
+                        <div class="animal-card-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=800&auto=format&fit=crop&q=80" class="animal-img" alt="Grooming y Spa Canino">
+                            <span class="tag-habitat"><i class="bi bi-droplet-half me-1"></i>Spa Dermatológico</span>
+                            <span class="tag-status bg-success text-white">Relajante</span>
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h4 class="fw-bold text-white mb-1">Grooming & Estética</h4>
+                            <span class="text-muted small fst-italic mb-3">Cuidado dérmico y corte de raza</span>
+                            <p class="text-light-subtle small flex-grow-1">
+                                Baños medicados y antipulgas, corte de pelo especializado, drenaje de glándulas, limpieza de oídos y corte de uñas con trato amoroso.
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top border-secondary-subtle">
+                                <button class="btn btn-sm btn-outline-glass" onclick="alert('Utilizamos champús hipoalergénicos con pH neutro ajustado especialmente para la dermis de perros y gatos.')">
+                                    <i class="bi bi-info-circle me-1"></i>Consejo
+                                </button>
+                                <button class="btn btn-sm btn-reserva-especial py-2 px-3" data-bs-toggle="modal" data-bs-target="#modalReserva">
+                                    Agendar Cita
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- BANNER DE URGENCIAS Y RESERVA DESTACADA -->
+    <section id="urgencias" class="py-5 bg-dark border-top border-secondary-subtle">
+        <div class="container py-4">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="badge bg-danger text-white px-3 py-2 fw-bold text-uppercase mb-3">
+                        <i class="bi bi-lightning-charge-fill me-1"></i> Guardia Activa 24 Horas
+                    </span>
+                    <h2 class="display-5 fw-bold text-white mb-3">¿Tu mascota presenta una urgencia médica?</h2>
+                    <p class="text-muted lead mb-4">
+                        En Veterinaria Chumpitaz contamos con médicos de guardia permanente, sala de shock y oxígeno continuo para emergencias por caídas, envenenamientos o malestares súbitos.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <button class="btn btn-reserva-especial fs-5 px-4 py-3" data-bs-toggle="modal" data-bs-target="#modalReserva">
+                            <i class="bi bi-shield-check fs-4"></i>
+                            <span>RESERVAR CONSULTA PRIORITARIA</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=800&auto=format&fit=crop&q=80" class="img-fluid" alt="Equipo Veterinario Chumpitaz">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN NOSOTROS -->
+    <section id="nosotros" class="py-5">
+        <div class="container text-center">
+            <span class="text-success fw-bold text-uppercase small section-subtitle">Compromiso Chumpitaz</span>
+            <h2 class="display-6 fw-bold text-white mt-1 mb-4">¿Por qué confiar en nosotros?</h2>
+            <div class="row g-4 text-start">
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 bg-dark border border-secondary-subtle h-100">
+                        <i class="bi bi-heart-pulse text-success fs-1 mb-3 d-block"></i>
+                        <h5 class="fw-bold text-white">Medicina con Empatía</h5>
+                        <p class="text-muted small mb-0">Comprendemos que son parte de tu familia. Tratamos a cada mascota con respeto, calma y paciencia.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 bg-dark border border-secondary-subtle h-100">
+                        <i class="bi bi-cpu text-info fs-1 mb-3 d-block"></i>
+                        <h5 class="fw-bold text-white">Equipamiento Moderno</h5>
+                        <p class="text-muted small mb-0">Rayos X digital, laboratorio clínico inmediato y quirófano con monitoreo continuo multiparámetro.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 bg-dark border border-secondary-subtle h-100">
+                        <i class="bi bi-award text-warning fs-1 mb-3 d-block"></i>
+                        <h5 class="fw-bold text-white">Médicos Colegiados</h5>
+                        <p class="text-muted small mb-0">Especialistas titulados y en continua capacitación clínica para brindarte diagnósticos certeros.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL ESPECIAL DE RESERVA -->
+    <div class="modal fade" id="modalReserva" tabindex="-1" aria-labelledby="modalReservaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-reserva-content">
+                <div class="modal-header border-bottom border-secondary-subtle p-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="brand-logo-icon bg-warning text-dark"><i class="bi bi-calendar-check-fill"></i></div>
+                        <div>
+                            <h4 class="modal-title fw-bold text-white mb-0" id="modalReservaLabel">Agendar Cita Médica</h4>
+                            <span class="small text-warning">Veterinaria Chumpitaz - Atención Rápida</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <!-- Formulario que se envia a /guardarCita -->
+                    <form th:action="@{/guardarCita}" method="post" th:object="${citaFormulario}" id="formularioReserva">
+    <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}">
+        <p class="mb-0" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+    </div>
+    <div class="row g-3">
+        <div class="col-md-7">
+            <label for="nombreTutor" class="form-label">Nombre del tutor/dueño</label>
+            <input type="text" th:field="*{nombreTutor}" class="form-control input-dark" required minlength="2" maxlength="100">
+            <small class="text-danger d-block" th:errors="*{nombreTutor}"></small>
+        </div>
+        <div class="col-md-5">
+            <label for="telefono" class="form-label">Teléfono móvil</label>
+            <input type="tel" th:field="*{telefono}" class="form-control input-dark" required pattern="[0-9]{9}" maxlength="9" placeholder="Nueve dígitos">
+            <small class="text-danger d-block" th:errors="*{telefono}"></small>
+        </div>
+        <div class="col-12">
+            <label for="correo" class="form-label">Correo electrónico (opcional)</label>
+            <input type="email" th:field="*{correo}" class="form-control input-dark" maxlength="255">
+            <small class="text-danger d-block" th:errors="*{correo}"></small>
+        </div>
+        <div class="col-7">
+            <label for="nombreMascota" class="form-label">Nombre de la mascota</label>
+            <input type="text" th:field="*{nombreMascota}" class="form-control input-dark" required maxlength="80">
+            <small class="text-danger d-block" th:errors="*{nombreMascota}"></small>
+        </div>
+        <div class="col-5">
+            <label for="especie" class="form-label">Especie</label>
+            <select th:field="*{especie}" class="form-select input-dark" required>
+                <option value="">Selecciona</option>
+                <option value="canino">Perro</option><option value="felino">Gato</option><option value="exotico">Exótico</option>
+            </select>
+            <small class="text-danger d-block" th:errors="*{especie}"></small>
+        </div>
+        <div class="col-12">
+            <label for="servicioId" class="form-label">Servicio solicitado</label>
+            <select th:field="*{servicioId}" class="form-select input-dark" required>
+                <option value="">Selecciona un servicio</option>
+                <option th:each="servicio : ${servicios}" th:value="${servicio.idServicio}" th:text="${servicio.nombre}"></option>
+            </select>
+            <small class="text-danger d-block" th:errors="*{servicioId}"></small>
+        </div>
+        <div class="col-7">
+            <label for="fecha" class="form-label">Fecha solicitada</label>
+            <input type="date" th:field="*{fecha}" th:min="${fechaMinima}" class="form-control input-dark" required>
+            <small class="text-danger d-block" th:errors="*{fecha}"></small>
+        </div>
+        <div class="col-5">
+            <label for="hora" class="form-label">Hora solicitada</label>
+            <input type="time" th:field="*{hora}" class="form-control input-dark" required step="60">
+            <small class="text-danger d-block" th:errors="*{hora}"></small>
+        </div>
+    </div>
+    <p class="small text-light-subtle mt-3">La solicitud queda pendiente de revisión. La fecha y hora solicitadas no garantizan disponibilidad.</p>
+    <button type="submit" class="btn btn-reserva-especial w-100 mt-2">Registrar solicitud de cita</button>
+</form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-center py-4 border-top border-secondary-subtle">
+        <div class="container">
+            <p class="mb-1 fw-bold text-success">Veterinaria Chumpitaz &copy; 2026</p>
+            <p class="mb-0 text-muted small">Cuidado médico integral, diagnóstico avanzado y amor por los animales.</p>
+        </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:if="${abrirModal}">
+document.addEventListener('DOMContentLoaded', function () {
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('modalReserva')).show();
+});
+</script>
+</body>
+</html>
